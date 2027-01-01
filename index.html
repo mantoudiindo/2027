@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>2027 財運饅滿｜新年開運集字</title>
-  <!-- 引入可愛圓潤的「粉圓體」 -->
+  <!-- 引入可愛圓潤的字體 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
@@ -30,6 +30,112 @@
       justify-content: center;
       align-items: flex-start;
       color: #5a342e;
+      overflow-x: hidden;
+    }
+
+    /* ===== 開場動畫 1：紅包雨圖層 ===== */
+    #red-packet-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 9998;
+    }
+
+    .red-packet {
+      position: absolute;
+      top: -60px;
+      width: 30px;
+      height: 40px;
+      background: linear-gradient(160deg, #ee4e4e 0%, #c92b2b 100%);
+      border: 1.5px solid #ffd88a;
+      border-radius: 6px;
+      box-shadow: 0 4px 10px rgba(184, 50, 50, 0.25);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      animation: fallDown linear forwards;
+    }
+
+    .red-packet::before {
+      content: "福";
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ffd88a;
+      color: #b83232;
+      font-size: 9px;
+      font-weight: 900;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+    }
+
+    @keyframes fallDown {
+      0% {
+        transform: translateY(-60px) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      50% {
+        transform: translateY(50vh) translateX(var(--sway, 20px)) rotate(180deg);
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) translateX(calc(var(--sway, 20px) * -0.5)) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* ===== 開場動畫 2：正中央浮現 title.gif ===== */
+    #intro-title-overlay {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0;
+    }
+
+    #intro-title-overlay.show {
+      animation: introPopFade 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    #intro-title-overlay img {
+      width: 240px;
+      max-width: 72vw;
+      height: auto;
+      filter: drop-shadow(0 12px 24px rgba(184, 50, 50, 0.25));
+    }
+
+    @keyframes introPopFade {
+      0% {
+        opacity: 0;
+        transform: scale(0.35);
+      }
+      28% {
+        opacity: 1;
+        transform: scale(1.08);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      75% {
+        opacity: 1;
+        transform: scale(1.18);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1.45);
+      }
     }
 
     .container {
@@ -237,7 +343,6 @@
       animation: stampPop 0.35s ease;
     }
 
-    /* 每格一點點歪歪的俏皮印章感 */
     .char-slot.collected:nth-child(odd) {
       transform: rotate(-3deg);
     }
@@ -370,6 +475,12 @@
   </style>
 </head>
 <body>
+  <!-- 開場動畫圖層：紅包雨 + 中央浮現 title.gif -->
+  <div id="red-packet-layer"></div>
+  <div id="intro-title-overlay">
+    <img src="title.gif" alt="新年開運">
+  </div>
+
   <div class="container">
     <div class="washi-tape"></div>
 
@@ -423,10 +534,157 @@
   </div>
 
   <script>
-    const GAS_URL = '填入你新的 GAS 部署網址';
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbzfcnh5Rvt42Mijp5H7pOD26tYisl9GBkTuRCKtcDZK4t-dckg7BEOyu1UoZxSlXV5tkg/exec';
     const MIN_STAY_MS = 3000;
 
-    // 8 格順序（「2」需要收集 2 次，第 1 格需 count >= 1，第 3 格需 count >= 2）
+    // ===== 開場紅包雨（5 秒）+ 中央 title.gif 浮現放大消失 =====
+    function playOpeningAnimation() {
+      const layer = document.getElementById('red-packet-layer');
+      const introOverlay = document.getElementById('intro-title-overlay');
+      const RAIN_DURATION = 5000;
+
+      const spawnPacket = () => {
+        const packet = document.createElement('div');
+        packet.className = 'red-packet';
+
+        const left = Math.random() * 96;
+        const sizeScale = 0.75 + Math.random() * 0.55;
+        const fallDuration = 2.4 + Math.random() * 1.8;
+        const sway = (Math.random() - 0.5) * 70;
+
+        packet.style.left = left + 'vw';
+        packet.style.setProperty('--sway', sway + 'px');
+        packet.style.transform = 'scale(' + sizeScale + ')';
+        packet.style.animationDuration = fallDuration + 's';
+
+        layer.appendChild(packet);
+        setTimeout(() => packet.remove(), fallDuration * 1000 + 200);
+      };
+
+      const rainTimer = setInterval(spawnPacket, 140);
+      for (let i = 0; i < 6; i++) {
+        setTimeout(spawnPacket, i * 80);
+      }
+
+      setTimeout(() => {
+        clearInterval(rainTimer);
+        if (introOverlay) {
+          introOverlay.classList.add('show');
+          setTimeout(() => {
+            introOverlay.remove();
+          }, 2400);
+        }
+      }, RAIN_DURATION);
+
+      setTimeout(() => {
+        if (layer) layer.remove();
+      }, RAIN_DURATION + 4500);
+    }
+
+    window.addEventListener('DOMContentLoaded', playOpeningAnimation);
+
+    // ===== 免版權、免 mp3：輕點螢幕自動淡入播放 20 秒歡樂新年旋律（無按鈕版） =====
+    let audioCtx = null;
+    let masterGain = null;
+    let bgmTimer = null;
+    let bgmPlaying = false;
+
+    const NOTE = {
+      C4: 261.63, G4: 392.00, A4: 440.00,
+      C5: 523.25, D5: 587.33, E5: 659.25, G5: 783.99, A5: 880.00,
+      C6: 1046.50, D6: 1174.66, E6: 1318.51, G6: 1567.98
+    };
+
+    const TEMPO = 0.25;
+    const LOOP_BEATS = 80;
+    const MELODY = [
+      [0, 'G5', 1], [1, 'E5', 1], [2, 'G5', 1], [3, 'A5', 1],
+      [4, 'C6', 2], [6, 'A5', 1], [7, 'G5', 1],
+      [8, 'E5', 1], [9, 'G5', 1], [10, 'A5', 1], [11, 'G5', 1],
+      [12, 'E5', 2], [14, 'D5', 1], [15, 'C5', 1],
+      [16, 'D5', 1], [17, 'E5', 1], [18, 'G5', 2],
+      [20, 'A5', 1], [21, 'C6', 1], [22, 'D6', 2],
+      [24, 'C6', 1], [25, 'A5', 1], [26, 'G5', 1], [27, 'E5', 1],
+      [28, 'G5', 3], [31, 'A5', 1],
+      [32, 'C6', 1], [33, 'C6', 1], [34, 'D6', 1], [35, 'E6', 1],
+      [36, 'G6', 2], [38, 'E6', 1], [39, 'D6', 1],
+      [40, 'C6', 1], [41, 'A5', 1], [42, 'C6', 1], [43, 'D6', 1],
+      [44, 'E6', 2], [46, 'C6', 2],
+      [48, 'A5', 1], [49, 'G5', 1], [50, 'A5', 1], [51, 'C6', 1],
+      [52, 'D6', 2], [54, 'C6', 1], [55, 'A5', 1],
+      [56, 'G5', 1], [57, 'E5', 1], [58, 'D5', 1], [59, 'E5', 1],
+      [60, 'G5', 4],
+      [64, 'E5', 1], [65, 'G5', 1], [66, 'A5', 1], [67, 'C6', 1],
+      [68, 'A5', 2], [70, 'G5', 2],
+      [72, 'E5', 1], [73, 'D5', 1], [74, 'C5', 1], [75, 'D5', 1],
+      [76, 'E5', 2], [78, 'C5', 2]
+    ];
+
+    function playPluck(freq, time, duration) {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, time);
+      gain.gain.setValueAtTime(0.001, time);
+      gain.gain.linearRampToValueAtTime(0.28, time + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + duration * 1.15);
+      osc.connect(gain);
+      gain.connect(masterGain);
+      osc.start(time);
+      osc.stop(time + duration * 1.2);
+    }
+
+    function playDrum(time, isStrong) {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(isStrong ? 140 : 190, time);
+      osc.frequency.exponentialRampToValueAtTime(48, time + 0.14);
+      gain.gain.setValueAtTime(isStrong ? 0.28 : 0.12, time);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + 0.16);
+      osc.connect(gain);
+      gain.connect(masterGain);
+      osc.start(time);
+      osc.stop(time + 0.18);
+    }
+
+    function scheduleLoop() {
+      const startTime = audioCtx.currentTime + 0.05;
+      MELODY.forEach(([beat, noteName, len]) => {
+        playPluck(NOTE[noteName], startTime + beat * TEMPO, len * TEMPO);
+      });
+      for (let b = 0; b < LOOP_BEATS; b += 2) {
+        playDrum(startTime + b * TEMPO, b % 8 === 0);
+      }
+      bgmTimer = setTimeout(() => {
+        if (bgmPlaying) scheduleLoop();
+      }, LOOP_BEATS * TEMPO * 1000 - 40);
+    }
+
+    function startBgm() {
+      if (bgmPlaying) return;
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!audioCtx) {
+        audioCtx = new AudioContext();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        masterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+      masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      masterGain.gain.linearRampToValueAtTime(0.45, audioCtx.currentTime + 1.8);
+
+      bgmPlaying = true;
+      scheduleLoop();
+    }
+
+    document.addEventListener('touchstart', startBgm, { passive: true, once: true });
+    document.addEventListener('click', startBgm, { once: true });
+
+    // ===== 集字主邏輯 =====
     const SLOTS = [
       { char: '2', need: 1 },
       { char: '0', need: 1 },
@@ -448,7 +706,6 @@
     const btnNext = document.getElementById('btn-next');
     const btnLucky = document.getElementById('btn-lucky');
 
-    // 限定手機裝置
     const isMobile = /Android|webOS|iPhone|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
     if (!isMobile) {
       step1.classList.add('hidden');
