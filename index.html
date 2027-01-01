@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>2027 財運饅滿｜新年開運集字</title>
-  <!-- 引入可愛圓潤的字體 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
@@ -16,14 +15,13 @@
 
     body {
       margin: 0;
-      padding: 24px 16px 36px;
+      padding: 30px 16px 40px;
       min-height: 100vh;
       font-family: "Zen Maru Gothic", "jf-openhuninn-2.0", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      /* 奶油底色＋可愛紅金波點手帳背景 */
-      background-color: #fff6ea;
+      background-color: #fff4e6;
       background-image:
-        radial-gradient(#f5d5b8 2.2px, transparent 2.2px),
-        radial-gradient(#f7c8c0 2px, transparent 2px);
+        radial-gradient(#f5d0ad 2.4px, transparent 2.4px),
+        radial-gradient(#f9c2ba 2.2px, transparent 2.2px);
       background-size: 36px 36px;
       background-position: 0 0, 18px 18px;
       display: flex;
@@ -33,8 +31,9 @@
       overflow-x: hidden;
     }
 
-    /* ===== 開場動畫 1：可愛大紅包雨圖層 ===== */
-    #red-packet-layer {
+    /* ===== 開場動畫 1：可愛大紅包雨 ===== */
+    #red-packet-layer,
+    #confetti-layer {
       position: fixed;
       inset: 0;
       pointer-events: none;
@@ -58,7 +57,6 @@
       animation: fallDown linear forwards;
     }
 
-    /* 可愛圓弧信封蓋 */
     .red-packet::after {
       content: "";
       position: absolute;
@@ -72,7 +70,6 @@
       z-index: 1;
     }
 
-    /* 紅包上的金色大圓扣「福」 */
     .red-packet::before {
       content: "福";
       position: relative;
@@ -93,26 +90,31 @@
     }
 
     @keyframes fallDown {
-      0% {
-        transform: translateY(-110px) translateX(0) rotate(-10deg);
-        opacity: 0;
-      }
-      10% {
-        opacity: 1;
-      }
-      50% {
-        transform: translateY(50vh) translateX(var(--sway, 30px)) rotate(15deg);
-      }
-      90% {
-        opacity: 1;
-      }
-      100% {
-        transform: translateY(115vh) translateX(calc(var(--sway, 30px) * -0.6)) rotate(-15deg);
-        opacity: 0;
-      }
+      0% { transform: translateY(-110px) translateX(0) rotate(-10deg); opacity: 0; }
+      10% { opacity: 1; }
+      50% { transform: translateY(50vh) translateX(var(--sway, 30px)) rotate(15deg); }
+      90% { opacity: 1; }
+      100% { transform: translateY(115vh) translateX(calc(var(--sway, 30px) * -0.6)) rotate(-15deg); opacity: 0; }
     }
 
-    /* ===== 開場動畫 2：正中央浮現 title.gif ===== */
+    /* ===== 抽到「新字」專屬：金色慶祝彩帶雨 ===== */
+    .confetti-piece {
+      position: absolute;
+      top: -20px;
+      width: 11px;
+      height: 18px;
+      border-radius: 3px;
+      opacity: 0.95;
+      animation: confettiFall linear forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) translateX(0) rotate(0deg); opacity: 1; }
+      50% { transform: translateY(48vh) translateX(var(--sway, 25px)) rotate(360deg); opacity: 1; }
+      100% { transform: translateY(105vh) translateX(calc(var(--sway, 25px) * -0.5)) rotate(720deg); opacity: 0; }
+    }
+
+    /* ===== 開場動畫 2：正中央大圖完整蓋住表單區 ===== */
     #intro-title-overlay {
       position: fixed;
       inset: 0;
@@ -122,112 +124,135 @@
       pointer-events: none;
       z-index: 9999;
       opacity: 0;
+      background: rgba(255, 248, 238, 0.72);
+      backdrop-filter: blur(2px);
     }
 
     #intro-title-overlay.show {
-      animation: introPopFade 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: introPopFade 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     #intro-title-overlay img {
-      width: 250px;
-      max-width: 74vw;
+      width: min(400px, 92vw);
       height: auto;
-      filter: drop-shadow(0 12px 24px rgba(184, 50, 50, 0.25));
+      object-fit: contain;
+      filter: drop-shadow(0 16px 32px rgba(184, 50, 50, 0.28));
     }
 
     @keyframes introPopFade {
-      0% {
-        opacity: 0;
-        transform: scale(0.35);
-      }
-      28% {
-        opacity: 1;
-        transform: scale(1.08);
-      }
-      50% {
-        opacity: 1;
-        transform: scale(1);
-      }
-      75% {
-        opacity: 1;
-        transform: scale(1.18);
-      }
-      100% {
-        opacity: 0;
-        transform: scale(1.45);
-      }
+      0%   { opacity: 0; transform: scale(0.4); }
+      25%  { opacity: 1; transform: scale(1.06); }
+      52%  { opacity: 1; transform: scale(1.0); }
+      78%  { opacity: 1; transform: scale(1.16); }
+      100% { opacity: 0; transform: scale(1.38); }
     }
 
+    /* ===== 雙層縫線手帳風主卡片 ===== */
     .container {
       position: relative;
       width: 100%;
       max-width: 420px;
       background: #fffdfb;
-      border: 3px solid #f0c9a3;
-      border-radius: 34px;
-      padding: 28px 22px 24px;
+      border: 3.5px solid #f0c39a;
+      border-radius: 38px;
+      padding: 34px 24px 26px;
       box-shadow:
-        0 10px 0 #ebd1b5,
-        0 18px 34px rgba(196, 85, 70, 0.14);
+        0 11px 0 #ebd0b2,
+        0 20px 38px rgba(196, 85, 70, 0.16);
     }
 
-    /* 頂部可愛紙膠帶裝飾 */
+    /* 內層可愛虛線縫線框 */
+    .container::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 2px dashed #f5dcc4;
+      border-radius: 30px;
+      pointer-events: none;
+    }
+
+    /* 四個角落漂浮可愛貼紙 */
+    .sticker {
+      position: absolute;
+      font-size: 1.55rem;
+      pointer-events: none;
+      filter: drop-shadow(0 3px 4px rgba(168, 90, 50, 0.18));
+      animation: floatSticker 3.2s ease-in-out infinite;
+      z-index: 3;
+    }
+    .sticker-tl { top: -16px; left: -10px; animation-delay: 0s; }
+    .sticker-tr { top: -14px; right: -10px; animation-delay: 0.7s; }
+    .sticker-bl { bottom: -14px; left: -8px; animation-delay: 1.4s; }
+    .sticker-br { bottom: -16px; right: -8px; animation-delay: 2.1s; }
+
+    @keyframes floatSticker {
+      0%, 100% { transform: translateY(0) rotate(-8deg) scale(1); }
+      50% { transform: translateY(-6px) rotate(8deg) scale(1.08); }
+    }
+
     .washi-tape {
       position: absolute;
-      top: -13px;
+      top: -15px;
       left: 50%;
       transform: translateX(-50%) rotate(-1.5deg);
-      width: 120px;
-      height: 26px;
+      width: 132px;
+      height: 28px;
       background: repeating-linear-gradient(
         -45deg,
-        #f9c6c0,
-        #f9c6c0 10px,
-        #fce4d6 10px,
-        #fce4d6 20px
+        #ffbbb3,
+        #ffbbb3 10px,
+        #ffe4d1 10px,
+        #ffe4d1 20px
       );
-      border-radius: 6px;
-      opacity: 0.92;
-      box-shadow: 0 3px 6px rgba(184, 50, 50, 0.1);
+      border-radius: 8px;
+      opacity: 0.95;
+      box-shadow: 0 3px 8px rgba(184, 50, 50, 0.14);
+      z-index: 2;
     }
 
     .header {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 20px;
+      text-align: center;
+      margin-bottom: 22px;
+      position: relative;
+      z-index: 2;
     }
 
-    .header img {
-      width: 104px;
-      height: auto;
-      flex-shrink: 0;
-      display: block;
-    }
-
-    .header-text {
-      text-align: left;
-    }
-
-    .header-text h1 {
+    .header h1 {
       margin: 0;
-      font-size: 1.75rem;
-      line-height: 1.2;
+      font-size: 1.92rem;
+      line-height: 1.25;
       color: #cc3b3b;
       font-weight: 900;
-      letter-spacing: 1px;
+      letter-spacing: 1.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .header-text p {
+    .sparkle-icon {
       display: inline-block;
-      margin: 7px 0 0;
-      padding: 4px 12px;
-      background: #fff2cc;
+      font-size: 1.35rem;
+      animation: twinkle 1.6s ease-in-out infinite;
+    }
+    .sparkle-icon.right {
+      animation-delay: 0.8s;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { transform: scale(1) rotate(-8deg); opacity: 0.85; }
+      50% { transform: scale(1.25) rotate(12deg); opacity: 1; }
+    }
+
+    .header p {
+      display: inline-block;
+      margin: 9px 0 0;
+      padding: 6px 16px;
+      background: linear-gradient(90deg, #fff1c2, #ffe8d6, #fff1c2);
+      border: 2px solid #f7d9a8;
       border-radius: 999px;
-      font-size: 0.9rem;
-      color: #a86b24;
-      font-weight: 700;
+      font-size: 0.92rem;
+      color: #a35e18;
+      font-weight: 900;
     }
 
     .hidden {
@@ -238,18 +263,21 @@
       display: inline-block;
       padding: 7px 18px;
       border-radius: 999px;
-      background: #ffe8e3;
-      border: 2px solid #f7bdb4;
+      background: #ffe6e0;
+      border: 2.5px solid #f7b7ad;
       color: #c43939;
       font-size: 0.95rem;
       font-weight: 900;
       letter-spacing: 0.5px;
       margin-bottom: 16px;
-      transform: rotate(-1deg);
+      transform: rotate(-1.5deg);
+      box-shadow: 0 3px 0 #f5cbc4;
     }
 
     .form-group {
       margin-bottom: 16px;
+      position: relative;
+      z-index: 2;
     }
 
     .form-group label {
@@ -258,12 +286,12 @@
       font-weight: 900;
       color: #8c3d35;
       margin-bottom: 8px;
-      padding-left: 6px;
+      padding-left: 8px;
     }
 
     .form-group input {
       width: 100%;
-      padding: 15px 18px;
+      padding: 15px 20px;
       border: 2.5px solid #f0dec8;
       border-radius: 999px;
       font-size: 1.08rem;
@@ -271,22 +299,25 @@
       background: #fff9f2;
       color: #5a342e;
       outline: none;
-      transition: border-color 0.2s, transform 0.15s;
+      transition: all 0.2s ease;
     }
 
     .form-group input:focus {
-      border-color: #e87a70;
+      border-color: #f08075;
       background: #ffffff;
-      transform: scale(1.01);
+      box-shadow: 0 0 0 5px rgba(255, 165, 150, 0.25);
+      transform: scale(1.015);
     }
 
-    /* 果凍立體主按鈕 */
+    /* 果凍閃光立體主按鈕 */
     .btn-primary {
+      position: relative;
+      overflow: hidden;
       width: 100%;
       padding: 16px 18px;
-      border: 2.5px solid #fff0d4;
+      border: 3px solid #fff2d4;
       border-radius: 999px;
-      background: linear-gradient(180deg, #ee6b61 0%, #d4423b 100%);
+      background: linear-gradient(180deg, #ff786e 0%, #d9433b 100%);
       color: #fffdf7;
       font-size: 1.2rem;
       font-family: inherit;
@@ -295,11 +326,30 @@
       cursor: pointer;
       box-shadow:
         0 6px 0 #a82c26,
-        0 10px 18px rgba(212, 66, 59, 0.26);
+        0 10px 20px rgba(217, 67, 59, 0.28);
       transition: transform 0.12s, box-shadow 0.12s, opacity 0.2s;
       display: block;
       text-align: center;
       text-decoration: none;
+      z-index: 2;
+    }
+
+    /* 按鈕表面斜向閃光條 */
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -80%;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-22deg);
+      animation: btnShine 3.6s ease-in-out infinite;
+    }
+
+    @keyframes btnShine {
+      0%, 60% { left: -80%; }
+      100% { left: 130%; }
     }
 
     .btn-primary:active {
@@ -319,32 +369,36 @@
       color: #a86b24;
       font-weight: 900;
       text-align: center;
-      margin: 0 0 14px;
-      background: #fff5d9;
-      padding: 7px 16px;
+      margin: 0 0 12px;
+      background: #fff4d1;
+      border: 2px solid #f7dc9e;
+      padding: 7px 18px;
       border-radius: 999px;
       display: inline-block;
     }
 
     .progress-wrap {
       text-align: center;
+      position: relative;
+      z-index: 2;
     }
 
-    /* 可愛印章風集字格 */
     .char-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 12px;
-      margin: 4px 0 22px;
+      margin: 4px 0 16px;
+      position: relative;
+      z-index: 2;
     }
 
     .char-slot {
       aspect-ratio: 1 / 1;
-      border-radius: 22px;
+      border-radius: 24px;
       display: flex;
       justify-content: center;
       align-items: center;
-      font-size: 2.05rem;
+      font-size: 2.08rem;
       font-weight: 900;
       background: #fcf4e8;
       color: #d6c1aa;
@@ -354,26 +408,88 @@
     }
 
     .char-slot.collected {
-      background: linear-gradient(145deg, #f0675c 0%, #cf3b34 100%);
+      background: linear-gradient(145deg, #ff766b 0%, #cf3b34 100%);
       color: #fff9e6;
-      border: 2.5px solid #ffd88a;
+      border: 3px solid #ffe08c;
       box-shadow:
         0 5px 0 #9e2923,
         0 8px 14px rgba(207, 59, 52, 0.24);
       animation: stampPop 0.35s ease;
     }
 
-    .char-slot.collected:nth-child(odd) {
-      transform: rotate(-3deg);
-    }
-    .char-slot.collected:nth-child(even) {
-      transform: rotate(3deg);
-    }
+    .char-slot.collected:nth-child(odd) { transform: rotate(-3.5deg); }
+    .char-slot.collected:nth-child(even) { transform: rotate(3.5deg); }
 
     @keyframes stampPop {
-      0% { transform: scale(0.75); }
-      65% { transform: scale(1.1); }
+      0% { transform: scale(0.7); }
+      65% { transform: scale(1.12); }
       100% { transform: scale(1); }
+    }
+
+    /* ===== 可愛紅金進度條 + 會跟著跑的小紅包 🧧 ===== */
+    .progress-bar-box {
+      background: #fff9f0;
+      border: 2.5px solid #f0dec8;
+      border-radius: 22px;
+      padding: 18px 16px 12px;
+      margin: 0 0 18px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .progress-track-wrap {
+      position: relative;
+      width: 100%;
+    }
+
+    .progress-runner {
+      position: absolute;
+      top: -22px;
+      left: 0%;
+      transform: translateX(-50%);
+      font-size: 1.35rem;
+      line-height: 1;
+      transition: left 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+      filter: drop-shadow(0 2px 2px rgba(184, 50, 50, 0.2));
+      animation: runnerBob 0.9s ease-in-out infinite;
+    }
+
+    @keyframes runnerBob {
+      0%, 100% { transform: translateX(-50%) translateY(0) rotate(-6deg); }
+      50% { transform: translateX(-50%) translateY(-4px) rotate(6deg); }
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 18px;
+      background: #f5e6d3;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 2px solid #ebd2b5;
+      box-shadow: inset 0 2px 4px rgba(138, 90, 50, 0.12);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #f25c54,
+        #f25c54 10px,
+        #ff9a6b 10px,
+        #ff9a6b 20px
+      );
+      box-shadow: 0 0 8px rgba(242, 92, 84, 0.4);
+      transition: width 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .progress-remain {
+      margin-top: 9px;
+      font-size: 1.04rem;
+      font-weight: 900;
+      color: #b83232;
     }
 
     .result-box {
@@ -383,11 +499,43 @@
       text-align: center;
       border: 2.5px dashed #f0c9a3;
       background: #fffaf0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .result-box.new-card {
+      border: 3px solid #f2c14e;
+      background: linear-gradient(180deg, #fffdf0 0%, #fff0eb 100%);
+    }
+
+    .result-box.dup-card {
+      border: 2.5px dashed #e6b8a2;
+      background: #fff8f2;
     }
 
     .result-box.completed {
       border: 3px solid #f0c265;
       background: linear-gradient(180deg, #fff9e6 0%, #ffefeb 100%);
+    }
+
+    .result-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .result-badge.is-new {
+      background: #ffe082;
+      color: #8a4b08;
+      box-shadow: 0 2px 6px rgba(242, 193, 78, 0.35);
+    }
+
+    .result-badge.is-dup {
+      background: #f5e1d8;
+      color: #8c4a3a;
     }
 
     .result-box img {
@@ -403,14 +551,14 @@
       display: inline-flex;
       justify-content: center;
       align-items: center;
-      width: 84px;
-      height: 84px;
-      border-radius: 26px;
-      font-size: 2.6rem;
+      width: 86px;
+      height: 86px;
+      border-radius: 28px;
+      font-size: 2.65rem;
       font-weight: 900;
-      background: linear-gradient(145deg, #f0675c 0%, #cf3b34 100%);
+      background: linear-gradient(145deg, #ff766b 0%, #cf3b34 100%);
       color: #fff9e6;
-      border: 3px solid #ffd88a;
+      border: 3px solid #ffe08c;
       margin: 6px 0 12px;
       box-shadow: 0 6px 0 #9e2923;
       animation: wiggleCard 1.1s ease-in-out infinite;
@@ -445,26 +593,13 @@
       border: 2.5px dashed #ebd0aa;
       border-radius: 24px;
       margin: 8px 0 4px;
+      position: relative;
+      z-index: 2;
     }
 
-    .mobile-only-box .icon {
-      font-size: 3rem;
-      margin-bottom: 10px;
-    }
-
-    .mobile-only-box .title {
-      font-size: 1.35rem;
-      font-weight: 900;
-      color: #cc3b3b;
-      margin-bottom: 8px;
-    }
-
-    .mobile-only-box .desc {
-      font-size: 1.06rem;
-      color: #6b473f;
-      line-height: 1.65;
-      font-weight: 700;
-    }
+    .mobile-only-box .icon { font-size: 3rem; margin-bottom: 10px; }
+    .mobile-only-box .title { font-size: 1.35rem; font-weight: 900; color: #cc3b3b; margin-bottom: 8px; }
+    .mobile-only-box .desc { font-size: 1.06rem; color: #6b473f; line-height: 1.65; font-weight: 700; }
 
     .error-msg {
       color: #cc3b3b;
@@ -479,38 +614,36 @@
       padding-top: 14px;
       border-top: 2px dashed #f0dec8;
       text-align: center;
+      position: relative;
+      z-index: 2;
     }
 
-    .footer-chat a {
-      display: inline-block;
-      text-decoration: none;
-    }
-
-    .footer-chat img {
-      width: 215px;
-      max-width: 100%;
-      height: auto;
-      display: block;
-      margin: 0 auto;
-    }
+    .footer-chat a { display: inline-block; text-decoration: none; }
+    .footer-chat img { width: 215px; max-width: 100%; height: auto; display: block; margin: 0 auto; }
   </style>
 </head>
 <body>
-  <!-- 開場動畫圖層：紅包雨 + 中央浮現 title.gif -->
   <div id="red-packet-layer"></div>
+  <div id="confetti-layer"></div>
   <div id="intro-title-overlay">
     <img src="title.gif" alt="新年開運">
   </div>
 
   <div class="container">
     <div class="washi-tape"></div>
+    <!-- 四個角落可愛漂浮貼紙 -->
+    <span class="sticker sticker-tl">🧧</span>
+    <span class="sticker sticker-tr">✨</span>
+    <span class="sticker sticker-bl">🍊</span>
+    <span class="sticker sticker-br">💰</span>
 
     <div class="header">
-      <img src="title.gif" alt="新年開運">
-      <div class="header-text">
-        <h1>2027 財運饅滿</h1>
-        <p>✨ 每日集字 · 集滿 8 字迎好運</p>
-      </div>
+      <h1>
+        <span class="sparkle-icon">✨</span>
+        2027 財運饅滿
+        <span class="sparkle-icon right">✨</span>
+      </h1>
+      <p>🎀 每日集字 · 集滿 8 字迎好運</p>
     </div>
 
     <div id="mobile-only-box" class="mobile-only-box hidden">
@@ -542,6 +675,18 @@
         <div id="progress-hint" class="progress-hint">目前進度：0 / 8</div>
       </div>
       <div id="char-grid" class="char-grid"></div>
+
+      <!-- 可愛進度條 + 跟著跑的小紅包 🧧 -->
+      <div class="progress-bar-box">
+        <div class="progress-track-wrap">
+          <div id="progress-runner" class="progress-runner">🧧</div>
+          <div class="progress-track">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+        </div>
+        <div id="progress-remain" class="progress-remain">距離集滿還差 8 字</div>
+      </div>
+
       <button type="button" class="btn-primary" id="btn-lucky">👉 逛今日開運好物，翻開字卡</button>
       <div id="result-box" class="result-box hidden"></div>
     </div>
@@ -557,7 +702,7 @@
     const GAS_URL = 'https://script.google.com/macros/s/AKfycbzfcnh5Rvt42Mijp5H7pOD26tYisl9GBkTuRCKtcDZK4t-dckg7BEOyu1UoZxSlXV5tkg/exec';
     const MIN_STAY_MS = 3000;
 
-    // ===== 開場可愛大紅包雨（維持 5 秒，慢速飄落）+ 中央 title.gif 浮現放大消失 =====
+    // ===== 開場可愛大紅包雨（5 秒）+ 中央 title.gif 完整蓋住表單 =====
     function playOpeningAnimation() {
       const layer = document.getElementById('red-packet-layer');
       const introOverlay = document.getElementById('intro-title-overlay');
@@ -567,9 +712,9 @@
         const packet = document.createElement('div');
         packet.className = 'red-packet';
 
-        const left = Math.random() * 86; // 避開最右側被切掉
+        const left = Math.random() * 84;
         const sizeScale = 0.85 + Math.random() * 0.3;
-        const fallDuration = 4.5 + Math.random() * 2.5; // 慢速飄落 4.5~7 秒
+        const fallDuration = 4.5 + Math.random() * 2.5;
         const sway = (Math.random() - 0.5) * 65;
 
         packet.style.left = left + 'vw';
@@ -581,7 +726,6 @@
         setTimeout(() => packet.remove(), fallDuration * 1000 + 300);
       };
 
-      // 大紅包體積比較大，間隔拉長一點畫面更可愛不雜亂
       const rainTimer = setInterval(spawnPacket, 320);
       for (let i = 0; i < 4; i++) {
         setTimeout(spawnPacket, i * 160);
@@ -591,9 +735,7 @@
         clearInterval(rainTimer);
         if (introOverlay) {
           introOverlay.classList.add('show');
-          setTimeout(() => {
-            introOverlay.remove();
-          }, 2400);
+          setTimeout(() => introOverlay.remove(), 2600);
         }
       }, RAIN_DURATION);
 
@@ -604,7 +746,29 @@
 
     window.addEventListener('DOMContentLoaded', playOpeningAnimation);
 
-    // ===== 免版權、免 mp3：輕點螢幕自動淡入播放 20 秒歡樂新年旋律（無按鈕版） =====
+    // ===== 抽到「新字」專屬：2.5 秒紅金慶祝彩帶雨 =====
+    function playConfettiCelebration() {
+      const layer = document.getElementById('confetti-layer');
+      if (!layer) return;
+      const colors = ['#ff595e', '#ffca3a', '#ffd166', '#ff8fa3', '#fff3b0', '#f4a261'];
+      for (let i = 0; i < 42; i++) {
+        setTimeout(() => {
+          const piece = document.createElement('div');
+          piece.className = 'confetti-piece';
+          const left = Math.random() * 96;
+          const duration = 1.8 + Math.random() * 1.4;
+          const sway = (Math.random() - 0.5) * 80;
+          piece.style.left = left + 'vw';
+          piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+          piece.style.setProperty('--sway', sway + 'px');
+          piece.style.animationDuration = duration + 's';
+          layer.appendChild(piece);
+          setTimeout(() => piece.remove(), duration * 1000 + 200);
+        }, i * 45);
+      }
+    }
+
+    // ===== 20 秒歡樂過年旋律（無按鈕，手機點任意處立即嘗試播放） =====
     let audioCtx = null;
     let masterGain = null;
     let bgmTimer = null;
@@ -647,7 +811,7 @@
       osc.type = 'triangle';
       osc.frequency.setValueAtTime(freq, time);
       gain.gain.setValueAtTime(0.001, time);
-      gain.gain.linearRampToValueAtTime(0.28, time + 0.015);
+      gain.gain.linearRampToValueAtTime(0.35, time + 0.015);
       gain.gain.exponentialRampToValueAtTime(0.001, time + duration * 1.15);
       osc.connect(gain);
       gain.connect(masterGain);
@@ -661,7 +825,7 @@
       osc.type = 'sine';
       osc.frequency.setValueAtTime(isStrong ? 140 : 190, time);
       osc.frequency.exponentialRampToValueAtTime(48, time + 0.14);
-      gain.gain.setValueAtTime(isStrong ? 0.28 : 0.12, time);
+      gain.gain.setValueAtTime(isStrong ? 0.32 : 0.15, time);
       gain.gain.exponentialRampToValueAtTime(0.001, time + 0.16);
       osc.connect(gain);
       gain.connect(masterGain);
@@ -670,7 +834,7 @@
     }
 
     function scheduleLoop() {
-      const startTime = audioCtx.currentTime + 0.05;
+      const startTime = audioCtx.currentTime + 0.04;
       MELODY.forEach(([beat, noteName, len]) => {
         playPluck(NOTE[noteName], startTime + beat * TEMPO, len * TEMPO);
       });
@@ -682,28 +846,39 @@
       }, LOOP_BEATS * TEMPO * 1000 - 40);
     }
 
-    function startBgm() {
-      if (bgmPlaying) return;
-      const AudioContext = window.AudioContext || window.webkitAudioContext;
-      if (!audioCtx) {
-        audioCtx = new AudioContext();
-        masterGain = audioCtx.createGain();
-        masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-        masterGain.connect(audioCtx.destination);
-      }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
-      masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
-      masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-      masterGain.gain.linearRampToValueAtTime(0.45, audioCtx.currentTime + 1.8);
-
-      bgmPlaying = true;
-      scheduleLoop();
+    function tryStartBgm() {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        if (!audioCtx) {
+          audioCtx = new AudioContext();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+          masterGain.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().then(() => {
+            if (!bgmPlaying && audioCtx.state === 'running') {
+              bgmPlaying = true;
+              masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+              masterGain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+              masterGain.gain.linearRampToValueAtTime(0.75, audioCtx.currentTime + 1.2);
+              scheduleLoop();
+            }
+          });
+        } else if (audioCtx.state === 'running' && !bgmPlaying) {
+          bgmPlaying = true;
+          masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+          masterGain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+          masterGain.gain.linearRampToValueAtTime(0.75, audioCtx.currentTime + 1.2);
+          scheduleLoop();
+        }
+      } catch (e) {}
     }
 
-    document.addEventListener('touchstart', startBgm, { passive: true, once: true });
-    document.addEventListener('click', startBgm, { once: true });
+    document.addEventListener('touchstart', tryStartBgm, { passive: true });
+    document.addEventListener('touchend', tryStartBgm, { passive: true });
+    document.addEventListener('click', tryStartBgm);
 
     // ===== 集字主邏輯 =====
     const SLOTS = [
@@ -722,6 +897,9 @@
     const step2 = document.getElementById('step-2');
     const charGrid = document.getElementById('char-grid');
     const progressHint = document.getElementById('progress-hint');
+    const progressFill = document.getElementById('progress-fill');
+    const progressRunner = document.getElementById('progress-runner');
+    const progressRemain = document.getElementById('progress-remain');
     const resultBox = document.getElementById('result-box');
     const error1 = document.getElementById('error-1');
     const btnNext = document.getElementById('btn-next');
@@ -740,6 +918,7 @@
     let clickedLuckyAt = 0;
     let hasRevealed = false;
     let isRevealing = false;
+    let lastLitCount = 0;
 
     function renderGrid(counts) {
       const safeCounts = counts || {};
@@ -752,13 +931,25 @@
         return '<div class="char-slot' + (isLit ? ' collected' : '') + '">' + slot.char + '</div>';
       }).join('');
 
-      progressHint.textContent = '目前進度：' + litCount + ' / 8';
+      const remain = Math.max(0, SLOTS.length - litCount);
+      const percent = Math.round((litCount / SLOTS.length) * 100);
+      const runnerPos = Math.min(96, Math.max(4, percent));
+
+      progressHint.textContent = '目前進度：' + litCount + ' / ' + SLOTS.length;
+      progressFill.style.width = percent + '%';
+      progressRunner.style.left = runnerPos + '%';
+      progressRunner.textContent = remain === 0 ? '🎉' : '🧧';
+      progressRemain.textContent = remain === 0
+        ? '🎉 太棒了！全部 8 字都集滿囉！'
+        : '距離集滿還差 ' + remain + ' 字';
+
+      return litCount;
     }
 
     function showCompletedScreen() {
       const now = new Date();
       const todayStr = now.getFullYear() + '/' + String(now.getMonth() + 1).padStart(2, '0') + '/' + String(now.getDate()).padStart(2, '0');
-      resultBox.classList.remove('hidden');
+      resultBox.classList.remove('hidden', 'new-card', 'dup-card');
       resultBox.classList.add('completed');
       resultBox.innerHTML =
         '<img src="win.gif" alt="恭喜集滿">' +
@@ -769,9 +960,11 @@
           todayStr + '<br>' +
           '<span style="display:inline-block; margin-top:10px; color:#cc3b3b; font-weight:900;">請截圖此畫面聊聊饅頭領獎喔！</span>' +
         '</div>';
+      playConfettiCelebration();
     }
 
     btnNext.addEventListener('click', async () => {
+      tryStartBgm();
       const lineName = document.getElementById('lineName').value.trim();
       const shopeeId = document.getElementById('shopeeId').value.trim();
 
@@ -809,7 +1002,7 @@
 
         luckyUrl = data.luckyUrl || luckyUrl;
         btnLucky.textContent = data.btnText || '👉 逛今日開運好物，翻開字卡';
-        renderGrid(data.counts);
+        lastLitCount = renderGrid(data.counts);
 
         step1.classList.add('hidden');
         step2.classList.remove('hidden');
@@ -821,7 +1014,7 @@
         } else if (data.playedToday) {
           hasRevealed = true;
           btnLucky.classList.add('hidden');
-          resultBox.classList.remove('hidden', 'completed');
+          resultBox.classList.remove('hidden', 'completed', 'new-card', 'dup-card');
           resultBox.innerHTML =
             '<div class="result-title">今天已經集過字囉！</div>' +
             '<div class="result-desc">明天再來試試手氣，把剩下的字集滿吧❤️</div>';
@@ -835,6 +1028,7 @@
     });
 
     btnLucky.addEventListener('click', () => {
+      tryStartBgm();
       if (hasRevealed || isRevealing) return;
       hasClickedLucky = true;
       hasLeftPage = false;
@@ -848,7 +1042,7 @@
       const elapsed = Date.now() - clickedLuckyAt;
       if (elapsed < MIN_STAY_MS) {
         hasLeftPage = false;
-        resultBox.classList.remove('hidden', 'completed');
+        resultBox.classList.remove('hidden', 'completed', 'new-card', 'dup-card');
         resultBox.innerHTML =
           '<div class="result-desc" style="color:#cc3b3b; font-weight:900;">' +
           '好像太快回來囉！<br>再去逛逛再回來吧！❤️</div>';
@@ -858,7 +1052,7 @@
       isRevealing = true;
       btnLucky.disabled = true;
       btnLucky.textContent = '正在翻開今日字卡...';
-      resultBox.classList.remove('hidden', 'completed');
+      resultBox.classList.remove('hidden', 'completed', 'new-card', 'dup-card');
       resultBox.innerHTML = '<div class="result-desc">開字卡中，請稍候...</div>';
 
       try {
@@ -875,7 +1069,10 @@
         hasRevealed = true;
         isRevealing = false;
         btnLucky.classList.add('hidden');
-        renderGrid(data.counts);
+
+        const newLitCount = renderGrid(data.counts);
+        const isNewChar = newLitCount > lastLitCount;
+        lastLitCount = newLitCount;
 
         if (data.status === 'already_played') {
           resultBox.innerHTML =
@@ -886,11 +1083,23 @@
 
         if (data.isCompleted) {
           showCompletedScreen();
-        } else {
+        } else if (isNewChar) {
+          playConfettiCelebration();
+          resultBox.classList.remove('dup-card');
+          resultBox.classList.add('new-card');
           resultBox.innerHTML =
+            '<div class="result-badge is-new">✨ 解鎖新字卡！</div><br>' +
             '<div class="drawn-char-big">' + data.drawnChar + '</div>' +
-            '<div class="result-title">獲得今日字卡「' + data.drawnChar + '」</div>' +
-            '<div class="result-desc">明天再來試手氣，繼續收集剩下的字吧❤️</div>';
+            '<div class="result-title">獲得新字卡「' + data.drawnChar + '」</div>' +
+            '<div class="result-desc">太歐氣啦！離集滿又近一步囉❤️<br>明天再來繼續收集！</div>';
+        } else {
+          resultBox.classList.remove('new-card');
+          resultBox.classList.add('dup-card');
+          resultBox.innerHTML =
+            '<div class="result-badge is-dup">🧧 財運加倍！</div><br>' +
+            '<div class="drawn-char-big">' + data.drawnChar + '</div>' +
+            '<div class="result-title">「' + data.drawnChar + '」字卡＋1</div>' +
+            '<div class="result-desc">雖然是重複字，但好運翻倍啦～<br>明天再來抓新的字吧❤️</div>';
         }
       } catch (err) {
         isRevealing = false;
