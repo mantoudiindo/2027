@@ -24,7 +24,6 @@
         radial-gradient(#f9c2ba 2.2px, transparent 2.2px);
       background-size: 36px 36px;
       background-position: 0 0, 18px 18px;
-      /* 背景波點慢慢漂浮呼吸 */
       animation: bgFloat 28s linear infinite;
       display: flex;
       justify-content: center;
@@ -37,6 +36,30 @@
       0%   { background-position: 0 0, 18px 18px; }
       50%  { background-position: 36px 36px, 54px 54px; }
       100% { background-position: 72px 72px, 90px 90px; }
+    }
+
+    /* ===== 點擊螢幕飄出的可愛粒子 ===== */
+    .tap-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 10001;
+      font-size: 1.2rem;
+      animation: floatUpFade 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes floatUpFade {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.6) rotate(0deg);
+      }
+      60% {
+        opacity: 0.95;
+        transform: translate(calc(-50% + var(--tx, 0px)), calc(-50% - 42px)) scale(1.15) rotate(var(--rot, 18deg));
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--tx, 0px)), calc(-50% - 70px)) scale(0.9) rotate(var(--rot, 30deg));
+      }
     }
 
     /* ===== 開場動畫 1：可愛大紅包雨 ===== */
@@ -155,12 +178,16 @@
       100% { opacity: 0; transform: scale(1.38); }
     }
 
-    /* ===== 雙層縫線手帳風主卡片 ===== */
+    /* ===== 雙層縫線 + 細微奶茶奶油格紋手帳風主卡片 ===== */
     .container {
       position: relative;
       width: 100%;
       max-width: 420px;
-      background: #fffdfb;
+      background-color: #fffcf7;
+      background-image:
+        linear-gradient(rgba(235, 200, 165, 0.16) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(235, 200, 165, 0.16) 1px, transparent 1px);
+      background-size: 20px 20px;
       border: 3.5px solid #f0c39a;
       border-radius: 38px;
       padding: 34px 24px 26px;
@@ -219,7 +246,7 @@
 
     .header {
       text-align: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       position: relative;
       z-index: 2;
     }
@@ -241,9 +268,7 @@
       font-size: 1.35rem;
       animation: twinkle 1.6s ease-in-out infinite;
     }
-    .sparkle-icon.right {
-      animation-delay: 0.8s;
-    }
+    .sparkle-icon.right { animation-delay: 0.8s; }
 
     @keyframes twinkle {
       0%, 100% { transform: scale(1) rotate(-8deg); opacity: 0.85; }
@@ -262,12 +287,24 @@
       font-weight: 900;
     }
 
-    /* ===== 一排可愛蝴蝶結分隔線 ===== */
+    /* ===== 今日幸運倒數小徽章 ===== */
+    .countdown-pill {
+      display: table;
+      margin: 8px auto 0;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: #ffeef0;
+      border: 1.5px dashed #f5b7be;
+      color: #c4394b;
+      font-size: 0.84rem;
+      font-weight: 900;
+    }
+
     .ribbon-divider {
       text-align: center;
       font-size: 0.95rem;
       letter-spacing: 6px;
-      margin: 6px 0 18px;
+      margin: 10px 0 18px;
       opacity: 0.9;
       position: relative;
       z-index: 2;
@@ -275,9 +312,7 @@
       user-select: none;
     }
 
-    .hidden {
-      display: none !important;
-    }
+    .hidden { display: none !important; }
 
     /* ===== 置中且端正的 STEP 標籤 ===== */
     .step-badge {
@@ -318,7 +353,7 @@
       border-radius: 999px;
       font-size: 1.08rem;
       font-family: inherit;
-      background: #fff9f2;
+      background: #ffffff;
       color: #5a342e;
       outline: none;
       transition: all 0.2s ease;
@@ -326,12 +361,10 @@
 
     .form-group input:focus {
       border-color: #f08075;
-      background: #ffffff;
       box-shadow: 0 0 0 5px rgba(255, 165, 150, 0.25);
       transform: scale(1.015);
     }
 
-    /* 果凍閃光立體主按鈕 */
     .btn-primary {
       position: relative;
       overflow: hidden;
@@ -413,7 +446,7 @@
       z-index: 2;
     }
 
-    /* ===== 未亮燈字：淡淡的「奶油浮雕印痕」 ===== */
+    /* ===== 未亮燈字：奶油浮雕印痕 + 輕微呼吸感 ===== */
     .char-slot {
       aspect-ratio: 1 / 1;
       border-radius: 24px;
@@ -430,6 +463,12 @@
         inset 3px 3px 6px rgba(196, 155, 118, 0.22),
         inset -3px -3px 6px rgba(255, 255, 255, 0.9);
       transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: slotBreathe 2.8s ease-in-out infinite;
+    }
+
+    @keyframes slotBreathe {
+      0%, 100% { opacity: 0.92; }
+      50% { opacity: 1; transform: scale(1.025); }
     }
 
     .char-slot.collected {
@@ -452,7 +491,7 @@
       100% { transform: scale(1); }
     }
 
-    /* ===== 可愛紅金進度條 + 跟著跑的小紅包 🧧 ===== */
+    /* ===== 可愛紅金進度條 + 跟著跑的小紅包/皇冠 ===== */
     .progress-bar-box {
       background: #fff9f0;
       border: 2.5px solid #f0dec8;
@@ -666,6 +705,7 @@
         <span class="sparkle-icon right">✨</span>
       </h1>
       <p>🎀 每日集字 · 集滿 8 字迎好運</p>
+      <div id="countdown-pill" class="countdown-pill">⏳ 活動倒數計算中...</div>
     </div>
 
     <div class="ribbon-divider">🎀 · 🍊 · 🎀 · 🍊 · 🎀</div>
@@ -686,7 +726,7 @@
         <input type="text" id="lineName" placeholder="請輸入在社群裡的名字" autocomplete="off">
       </div>
       <div class="form-group">
-        <label for="shopeeId">蝦皮帳號❤️認帳號領獎喔</label>
+        <label for="shopeeId">🛍️ 蝦皮帳號❤️認帳號領獎喔</label>
         <input type="text" id="shopeeId" placeholder="請輸入完整的蝦皮帳號" autocomplete="off">
       </div>
       <div id="error-1" class="error-msg hidden"></div>
@@ -726,7 +766,46 @@
   <script>
     const GAS_URL = 'https://script.google.com/macros/s/AKfycbzfcnh5Rvt42Mijp5H7pOD26tYisl9GBkTuRCKtcDZK4t-dckg7BEOyu1UoZxSlXV5tkg/exec';
     const MIN_STAY_MS = 3000;
+    // 活動截止日期（可依需求修改 YYYY-MM-DD）
+    const ACTIVITY_END_DATE = '2027-01-31';
 
+    // ===== 活動倒數小徽章 =====
+    function updateCountdown() {
+      const pill = document.getElementById('countdown-pill');
+      if (!pill) return;
+      const now = new Date();
+      const end = new Date(ACTIVITY_END_DATE + 'T23:59:59+08:00');
+      const diffMs = end - now;
+      if (diffMs <= 0) {
+        pill.textContent = '🎉 活動圓滿結束，感謝參與！';
+      } else {
+        const days = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+        pill.textContent = '⏳ 距離活動結束還有 ' + days + ' 天';
+      }
+    }
+    updateCountdown();
+
+    // ===== 手指點螢幕飄出可愛小愛心/星星/金幣 =====
+    const TAP_EMOJIS = ['✨', '❤️', '🪙', '🎀', '🍊'];
+    function spawnTapParticle(x, y) {
+      for (let i = 0; i < 3; i++) {
+        const el = document.createElement('span');
+        el.className = 'tap-particle';
+        el.textContent = TAP_EMOJIS[Math.floor(Math.random() * TAP_EMOJIS.length)];
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+        el.style.setProperty('--tx', (Math.random() - 0.5) * 60 + 'px');
+        el.style.setProperty('--rot', (Math.random() - 0.5) * 50 + 'deg');
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 920);
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      spawnTapParticle(e.clientX, e.clientY);
+    });
+
+    // ===== 開場可愛大紅包雨（5 秒）+ 中央 title.gif 完整蓋住表單 =====
     function playOpeningAnimation() {
       const layer = document.getElementById('red-packet-layer');
       const introOverlay = document.getElementById('intro-title-overlay');
@@ -770,6 +849,7 @@
 
     window.addEventListener('DOMContentLoaded', playOpeningAnimation);
 
+    // ===== 抽到「新字」專屬：2.5 秒紅金慶祝彩帶雨 =====
     function playConfettiCelebration() {
       const layer = document.getElementById('confetti-layer');
       if (!layer) return;
@@ -791,6 +871,7 @@
       }
     }
 
+    // ===== 20 秒歡樂過年旋律（無按鈕，手機點任意處立即嘗試播放） =====
     let audioCtx = null;
     let masterGain = null;
     let bgmTimer = null;
@@ -959,7 +1040,14 @@
       progressHint.textContent = '目前進度：' + litCount + ' / ' + SLOTS.length;
       progressFill.style.width = percent + '%';
       progressRunner.style.left = runnerPos + '%';
-      progressRunner.textContent = remain === 0 ? '🎉' : '🧧';
+      // 集滿變成 🎉，過半變成 👑，其餘是 🧧
+      if (remain === 0) {
+        progressRunner.textContent = '🎉';
+      } else if (litCount >= 4) {
+        progressRunner.textContent = '👑';
+      } else {
+        progressRunner.textContent = '🧧';
+      }
       progressRemain.textContent = remain === 0
         ? '🎉 太棒了！全部 8 字都集滿囉！'
         : '距離集滿還差 ' + remain + ' 字';
