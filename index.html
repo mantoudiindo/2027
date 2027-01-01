@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>2027 財運饅滿｜新年開運集字</title>
+  <!-- 引入可愛圓潤的「粉圓體」 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
@@ -12,36 +16,65 @@
 
     body {
       margin: 0;
-      padding: 20px 16px 32px;
+      padding: 24px 16px 36px;
       min-height: 100vh;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      background: linear-gradient(180deg, #fffaf2 0%, #f9efe0 100%);
+      font-family: "Zen Maru Gothic", "jf-openhuninn-2.0", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      /* 奶油底色＋可愛紅金波點手帳背景 */
+      background-color: #fff6ea;
+      background-image:
+        radial-gradient(#f5d5b8 2.2px, transparent 2.2px),
+        radial-gradient(#f7c8c0 2px, transparent 2px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
       display: flex;
       justify-content: center;
       align-items: flex-start;
-      color: #4a2c2a;
+      color: #5a342e;
     }
 
     .container {
+      position: relative;
       width: 100%;
       max-width: 420px;
-      background: #ffffff;
-      border: 2px solid #f0dfc4;
-      border-radius: 26px;
-      padding: 22px 20px 20px;
-      box-shadow: 0 12px 32px rgba(185, 65, 65, 0.1);
+      background: #fffdfb;
+      border: 3px solid #f0c9a3;
+      border-radius: 34px;
+      padding: 28px 22px 22px;
+      box-shadow:
+        0 10px 0 #ebd1b5,
+        0 18px 34px rgba(196, 85, 70, 0.14);
+    }
+
+    /* 頂部可愛紙膠帶裝飾 */
+    .washi-tape {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1.5deg);
+      width: 120px;
+      height: 26px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #f9c6c0,
+        #f9c6c0 10px,
+        #fce4d6 10px,
+        #fce4d6 20px
+      );
+      border-radius: 6px;
+      opacity: 0.92;
+      box-shadow: 0 3px 6px rgba(184, 50, 50, 0.1);
     }
 
     .header {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      margin-bottom: 16px;
+      gap: 10px;
+      margin-bottom: 18px;
     }
 
     .header img {
-      width: 105px;
+      width: 102px;
       height: auto;
       flex-shrink: 0;
       display: block;
@@ -53,17 +86,21 @@
 
     .header-text h1 {
       margin: 0;
-      font-size: 1.38rem;
-      line-height: 1.25;
-      color: #b83232;
+      font-size: 1.55rem;
+      line-height: 1.2;
+      color: #cc3b3b;
       font-weight: 900;
-      letter-spacing: 0.5px;
+      letter-spacing: 1px;
     }
 
     .header-text p {
-      margin: 4px 0 0;
-      font-size: 0.82rem;
-      color: #b3833e;
+      display: inline-block;
+      margin: 6px 0 0;
+      padding: 3px 10px;
+      background: #fff2cc;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      color: #a86b24;
       font-weight: 700;
     }
 
@@ -73,15 +110,16 @@
 
     .step-badge {
       display: inline-block;
-      padding: 5px 14px;
+      padding: 6px 16px;
       border-radius: 999px;
-      background: #fdf2e9;
-      border: 1px solid #f0d2b6;
-      color: #b83232;
-      font-size: 0.8rem;
-      font-weight: 800;
+      background: #ffe8e3;
+      border: 2px solid #f7bdb4;
+      color: #c43939;
+      font-size: 0.82rem;
+      font-weight: 900;
       letter-spacing: 0.5px;
       margin-bottom: 14px;
+      transform: rotate(-1deg);
     }
 
     .form-group {
@@ -90,109 +128,148 @@
 
     .form-group label {
       display: block;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: #7c302e;
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: #8c3d35;
       margin-bottom: 6px;
+      padding-left: 6px;
     }
 
     .form-group input {
       width: 100%;
-      padding: 12px 14px;
-      border: 2px solid #efe4d6;
-      border-radius: 14px;
+      padding: 13px 18px;
+      border: 2.5px solid #f0dec8;
+      border-radius: 999px;
       font-size: 0.95rem;
-      background: #fffdf9;
+      font-family: inherit;
+      background: #fff9f2;
+      color: #5a342e;
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      transition: border-color 0.2s, transform 0.15s;
     }
 
     .form-group input:focus {
-      border-color: #d15b5b;
-      box-shadow: 0 0 0 3px rgba(209, 91, 91, 0.14);
+      border-color: #e87a70;
+      background: #ffffff;
+      transform: scale(1.01);
     }
 
+    /* 果凍立體主按鈕 */
     .btn-primary {
       width: 100%;
-      padding: 14px 16px;
-      border: none;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #d94b4b 0%, #b83232 100%);
-      color: #fffaf2;
-      font-size: 1.03rem;
-      font-weight: 800;
+      padding: 15px 18px;
+      border: 2.5px solid #fff0d4;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ee6b61 0%, #d4423b 100%);
+      color: #fffdf7;
+      font-size: 1.05rem;
+      font-family: inherit;
+      font-weight: 900;
+      letter-spacing: 0.5px;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(184, 50, 50, 0.24);
-      transition: transform 0.15s, opacity 0.2s;
+      box-shadow:
+        0 6px 0 #a82c26,
+        0 10px 18px rgba(212, 66, 59, 0.26);
+      transition: transform 0.12s, box-shadow 0.12s, opacity 0.2s;
       display: block;
       text-align: center;
       text-decoration: none;
     }
 
     .btn-primary:active {
-      transform: scale(0.98);
+      transform: translateY(4px);
+      box-shadow:
+        0 2px 0 #a82c26,
+        0 4px 10px rgba(212, 66, 59, 0.2);
     }
 
     .btn-primary:disabled {
-      opacity: 0.65;
+      opacity: 0.7;
       cursor: not-allowed;
     }
 
     .progress-hint {
-      font-size: 0.88rem;
-      color: #8c6a4a;
-      font-weight: 700;
+      font-size: 0.9rem;
+      color: #a86b24;
+      font-weight: 900;
       text-align: center;
-      margin: 2px 0 12px;
+      margin: 0 0 12px;
+      background: #fff5d9;
+      padding: 6px 14px;
+      border-radius: 999px;
+      display: inline-block;
     }
 
+    .progress-wrap {
+      text-align: center;
+    }
+
+    /* 可愛印章風集字格 */
     .char-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin: 0 0 18px;
+      gap: 12px;
+      margin: 4px 0 20px;
     }
 
     .char-slot {
       aspect-ratio: 1 / 1;
-      border-radius: 16px;
+      border-radius: 22px;
       display: flex;
       justify-content: center;
       align-items: center;
-      font-size: 1.65rem;
+      font-size: 1.8rem;
       font-weight: 900;
-      background: #faf5ee;
-      color: #cbbba8;
-      border: 2px dashed #e2d2be;
-      transition: all 0.25s ease;
+      background: #fcf4e8;
+      color: #d6c1aa;
+      border: 2.5px dashed #e6d1b8;
+      box-shadow: inset 0 -3px 0 #f0e1cd;
+      transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .char-slot.collected {
-      background: linear-gradient(135deg, #e05656 0%, #b83232 100%);
-      color: #fff9eb;
-      border: 2px solid #d4a359;
-      box-shadow: 0 4px 12px rgba(184, 50, 50, 0.22);
+      background: linear-gradient(145deg, #f0675c 0%, #cf3b34 100%);
+      color: #fff9e6;
+      border: 2.5px solid #ffd88a;
+      box-shadow:
+        0 5px 0 #9e2923,
+        0 8px 14px rgba(207, 59, 52, 0.24);
+      animation: stampPop 0.35s ease;
+    }
+
+    /* 每格一點點歪歪的俏皮印章感 */
+    .char-slot.collected:nth-child(odd) {
+      transform: rotate(-3deg);
+    }
+    .char-slot.collected:nth-child(even) {
+      transform: rotate(3deg);
+    }
+
+    @keyframes stampPop {
+      0% { transform: scale(0.75); }
+      65% { transform: scale(1.1); }
+      100% { transform: scale(1); }
     }
 
     .result-box {
-      margin-top: 16px;
-      padding: 18px 16px;
-      border-radius: 20px;
+      margin-top: 18px;
+      padding: 20px 16px;
+      border-radius: 26px;
       text-align: center;
-      border: 2px solid #f0dfc4;
-      background: #fffcf7;
+      border: 2.5px dashed #f0c9a3;
+      background: #fffaf0;
     }
 
     .result-box.completed {
-      border-color: #d4a359;
-      background: linear-gradient(180deg, #fff8ee 0%, #fff1f0 100%);
+      border: 3px solid #f0c265;
+      background: linear-gradient(180deg, #fff9e6 0%, #ffefeb 100%);
     }
 
     .result-box img {
-      width: 220px;
+      width: 210px;
       max-width: 100%;
       height: auto;
-      margin: -6px auto 4px;
+      margin: -6px auto 6px;
       display: block;
     }
 
@@ -200,71 +277,73 @@
       display: inline-flex;
       justify-content: center;
       align-items: center;
-      width: 68px;
-      height: 68px;
-      border-radius: 18px;
-      font-size: 2.1rem;
+      width: 74px;
+      height: 74px;
+      border-radius: 24px;
+      font-size: 2.25rem;
       font-weight: 900;
-      background: linear-gradient(135deg, #e05656 0%, #b83232 100%);
-      color: #fff9eb;
-      border: 2px solid #d4a359;
+      background: linear-gradient(145deg, #f0675c 0%, #cf3b34 100%);
+      color: #fff9e6;
+      border: 3px solid #ffd88a;
       margin: 4px 0 10px;
-      box-shadow: 0 4px 10px rgba(184, 50, 50, 0.18);
+      box-shadow: 0 6px 0 #9e2923;
+      transform: rotate(-3deg);
     }
 
     .result-title {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: #b83232;
+      font-size: 1.24rem;
+      font-weight: 900;
+      color: #cc3b3b;
       margin-bottom: 6px;
     }
 
     .result-desc {
       font-size: 0.94rem;
-      color: #5c433e;
-      line-height: 1.6;
-      font-weight: 500;
+      color: #6b473f;
+      line-height: 1.65;
+      font-weight: 700;
     }
 
     .mobile-only-box {
       padding: 28px 16px;
       text-align: center;
-      background: #fffaf2;
-      border: 2px dashed #e2c79d;
-      border-radius: 18px;
+      background: #fff9f0;
+      border: 2.5px dashed #ebd0aa;
+      border-radius: 24px;
       margin: 8px 0 4px;
     }
 
     .mobile-only-box .icon {
-      font-size: 2.6rem;
+      font-size: 2.8rem;
       margin-bottom: 10px;
     }
 
     .mobile-only-box .title {
-      font-size: 1.18rem;
-      font-weight: 800;
-      color: #b83232;
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: #cc3b3b;
       margin-bottom: 8px;
     }
 
     .mobile-only-box .desc {
       font-size: 0.94rem;
-      color: #5c433e;
+      color: #6b473f;
       line-height: 1.65;
+      font-weight: 700;
     }
 
     .error-msg {
-      color: #b83232;
+      color: #cc3b3b;
       font-size: 0.85rem;
-      font-weight: 700;
+      font-weight: 900;
       margin: -4px 0 12px;
       text-align: center;
     }
 
     .footer-chat {
-      margin-top: 18px;
+      margin-top: 20px;
       padding-top: 14px;
-      border-top: 1px dashed #ecd9be;
+      border-top: 2px dashed #f0dec8;
       text-align: center;
     }
 
@@ -274,7 +353,7 @@
     }
 
     .footer-chat img {
-      width: 220px;
+      width: 215px;
       max-width: 100%;
       height: auto;
       display: block;
@@ -283,7 +362,7 @@
 
     .affiliate-note {
       font-size: 11px;
-      color: #b8a898;
+      color: #b8a391;
       text-align: center;
       margin: 6px 0 0;
       letter-spacing: 0.5px;
@@ -292,11 +371,13 @@
 </head>
 <body>
   <div class="container">
+    <div class="washi-tape"></div>
+
     <div class="header">
       <img src="title.gif" alt="新年開運">
       <div class="header-text">
         <h1>2027 財運饅滿</h1>
-        <p>每日開運集字 · 集滿 8 字迎好運</p>
+        <p>✨ 每日集字 · 集滿 8 字迎好運</p>
       </div>
     </div>
 
@@ -310,7 +391,7 @@
     </div>
 
     <div id="step-1">
-      <span class="step-badge">STEP 1 · 登入集字卡</span>
+      <span class="step-badge">STEP 1 · 領取集字卡</span>
       <div class="form-group">
         <label for="lineName">饅頭帶貨</label>
         <input type="text" id="lineName" placeholder="請輸入在社群裡的名字" autocomplete="off">
@@ -320,12 +401,14 @@
         <input type="text" id="shopeeId" placeholder="請輸入完整的蝦皮帳號" autocomplete="off">
       </div>
       <div id="error-1" class="error-msg hidden"></div>
-      <button type="button" class="btn-primary" id="btn-next">查看我的集字卡</button>
+      <button type="button" class="btn-primary" id="btn-next">查看我的集字卡 ✨</button>
     </div>
 
     <div id="step-2" class="hidden">
       <span class="step-badge">STEP 2 · 我的集字卡</span>
-      <div id="progress-hint" class="progress-hint">目前進度：0 / 8</div>
+      <div class="progress-wrap">
+        <div id="progress-hint" class="progress-hint">目前進度：0 / 8</div>
+      </div>
       <div id="char-grid" class="char-grid"></div>
       <button type="button" class="btn-primary" id="btn-lucky">👉 逛今日開運好物，翻開字卡</button>
       <div id="result-box" class="result-box hidden"></div>
@@ -340,7 +423,7 @@
   </div>
 
   <script>
-    const GAS_URL = 'https://script.google.com/macros/s/AKfycbzfcnh5Rvt42Mijp5H7pOD26tYisl9GBkTuRCKtcDZK4t-dckg7BEOyu1UoZxSlXV5tkg/exec';
+    const GAS_URL = '填入你新的 GAS 部署網址';
     const MIN_STAY_MS = 3000;
 
     // 8 格順序（「2」需要收集 2 次，第 1 格需 count >= 1，第 3 格需 count >= 2）
@@ -402,11 +485,11 @@
       resultBox.innerHTML =
         '<img src="win.gif" alt="恭喜集滿">' +
         '<div class="result-title" style="font-size:1.35rem; margin-bottom:8px;">🎉 恭喜集滿「2027 財運饅滿」！</div>' +
-        '<div class="result-desc" style="font-size:1.02rem; font-weight:700; color:#4a2c2a;">' +
+        '<div class="result-desc" style="font-size:1.02rem; font-weight:700; color:#5a342e;">' +
           '名稱：' + userInfo.lineName + '<br>' +
           '帳號：' + userInfo.shopeeId + '<br>' +
           todayStr + '<br>' +
-          '<span style="display:inline-block; margin-top:10px; color:#b83232; font-weight:800;">請截圖此畫面聊聊饅頭領獎喔！</span>' +
+          '<span style="display:inline-block; margin-top:10px; color:#cc3b3b; font-weight:900;">請截圖此畫面聊聊饅頭領獎喔！</span>' +
         '</div>';
     }
 
@@ -440,7 +523,7 @@
 
         if (data.status === 'error') {
           btnNext.disabled = false;
-          btnNext.textContent = '查看我的集字卡';
+          btnNext.textContent = '查看我的集字卡 ✨';
           error1.textContent = data.message;
           error1.classList.remove('hidden');
           return;
@@ -467,7 +550,7 @@
         }
       } catch (err) {
         btnNext.disabled = false;
-        btnNext.textContent = '查看我的集字卡';
+        btnNext.textContent = '查看我的集字卡 ✨';
         error1.textContent = '連線有點忙碌，請稍後再試一次！';
         error1.classList.remove('hidden');
       }
@@ -489,7 +572,7 @@
         hasLeftPage = false;
         resultBox.classList.remove('hidden', 'completed');
         resultBox.innerHTML =
-          '<div class="result-desc" style="color:#b83232; font-weight:700;">' +
+          '<div class="result-desc" style="color:#cc3b3b; font-weight:900;">' +
           '好像太快回來囉！<br>再去逛逛再回來吧！❤️</div>';
         return;
       }
