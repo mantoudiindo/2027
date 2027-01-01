@@ -36,6 +36,29 @@
       100% { background-position: 72px 72px, 90px 90px; }
     }
 
+    /* ===== 右上角可愛音效開關按鈕 ===== */
+    #bgm-toggle {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 10000;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2.5px solid #f0c39a;
+      background: rgba(255, 252, 247, 0.94);
+      box-shadow: 0 4px 10px rgba(184, 50, 50, 0.14);
+      font-size: 1.2rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    #bgm-toggle:active {
+      transform: scale(0.9);
+    }
+
     /* ===== 點擊螢幕飄出的可愛粒子 ===== */
     .tap-particle {
       position: fixed;
@@ -120,7 +143,6 @@
       box-shadow: 0 2px 5px rgba(0,0,0,0.14);
     }
 
-    /* 穿插掉落的可愛小吉祥物貼紙 */
     .rain-emoji {
       position: absolute;
       top: -60px;
@@ -300,7 +322,6 @@
       font-weight: 900;
     }
 
-    /* ===== 今日幸運倒數小徽章 ===== */
     .countdown-pill {
       display: table;
       margin: 8px auto 0;
@@ -327,7 +348,6 @@
 
     .hidden { display: none !important; }
 
-    /* ===== 置中且端正的 STEP 標籤 ===== */
     .step-badge {
       display: table;
       margin: 0 auto 16px;
@@ -431,6 +451,56 @@
       cursor: not-allowed;
     }
 
+    /* ===== 可收合活動規則與領獎說明 ===== */
+    .rules-wrap {
+      margin-top: 16px;
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+
+    .rules-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 2px dashed #e6b89c;
+      background: #fff9f0;
+      color: #a35e18;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .rules-toggle-btn:active {
+      transform: scale(0.96);
+    }
+
+    .rules-box {
+      margin-top: 10px;
+      padding: 14px 16px;
+      border-radius: 20px;
+      background: #fffaf2;
+      border: 2px solid #f0dec8;
+      text-align: left;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: #6b473f;
+      font-weight: 700;
+    }
+
+    .rules-box ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .rules-box li {
+      margin-bottom: 4px;
+    }
+
     .progress-hint {
       font-size: 1.05rem;
       color: #a86b24;
@@ -459,7 +529,6 @@
       z-index: 2;
     }
 
-    /* ===== 未亮燈字：奶油浮雕印痕 + 輕微呼吸感 + 胖嘟嘟圓體 ===== */
     .char-slot {
       aspect-ratio: 1 / 1;
       border-radius: 24px;
@@ -505,7 +574,6 @@
       100% { transform: scale(1); }
     }
 
-    /* ===== 可愛紅金進度條 + 跟著跑的小紅包/皇冠 ===== */
     .progress-bar-box {
       background: #fff9f0;
       border: 2.5px solid #f0dec8;
@@ -700,6 +768,8 @@
   </style>
 </head>
 <body>
+  <button type="button" id="bgm-toggle" aria-label="切換音效">🔊</button>
+
   <div id="red-packet-layer"></div>
   <div id="confetti-layer"></div>
   <div id="intro-title-overlay">
@@ -769,6 +839,20 @@
       <div id="result-box" class="result-box hidden"></div>
     </div>
 
+    <!-- ===== 可收合活動規則與領獎說明 ===== -->
+    <div class="rules-wrap">
+      <button type="button" class="rules-toggle-btn" id="rules-toggle">📖 活動規則與領獎說明 ▾</button>
+      <div class="rules-box hidden" id="rules-box">
+        <ul>
+          <li><strong>活動時間：</strong>即日起至 2027/01/31 止</li>
+          <li><strong>參加資格：</strong>本活動僅限手機參加，每個蝦皮帳號每日限抽 1 次</li>
+          <li><strong>集字方式：</strong>點擊「逛今日開運好物」，瀏覽並停留 3 秒以上<br>再返回此頁面，即可翻開今日字卡</li>
+          <li><strong>集滿條件：</strong>集滿「2 0 2 7 財 運 饅 滿」共 8 個字，即完成挑戰</li>
+          <li><strong>領獎方式：</strong>集滿後請截圖完成畫面，聊聊饅頭領蝦幣！<br>（一律認蝦皮帳號發獎喔！）</li>
+        </ul>
+      </div>
+    </div>
+
     <div class="ribbon-divider" style="margin: 22px 0 6px;">🎀 · 🍊 · 🎀 · 🍊 · 🎀</div>
 
     <div class="footer-chat">
@@ -793,6 +877,27 @@
     const GAS_URL = 'https://script.google.com/macros/s/AKfycbzfcnh5Rvt42Mijp5H7pOD26tYisl9GBkTuRCKtcDZK4t-dckg7BEOyu1UoZxSlXV5tkg/exec';
     const MIN_STAY_MS = 3000;
     const ACTIVITY_END_DATE = '2027-01-31';
+
+    // ===== 自動記住名字與蝦皮帳號 =====
+    const STORAGE_KEY_LINE = 'mantou_2027_lineName';
+    const STORAGE_KEY_SHOPEE = 'mantou_2027_shopeeId';
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        const savedLine = localStorage.getItem(STORAGE_KEY_LINE);
+        const savedShopee = localStorage.getItem(STORAGE_KEY_SHOPEE);
+        if (savedLine) document.getElementById('lineName').value = savedLine;
+        if (savedShopee) document.getElementById('shopeeId').value = savedShopee;
+      } catch (e) {}
+    });
+
+    // ===== 活動規則展開/收合 =====
+    const rulesToggle = document.getElementById('rules-toggle');
+    const rulesBox = document.getElementById('rules-box');
+    rulesToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isHidden = rulesBox.classList.toggle('hidden');
+      rulesToggle.textContent = isHidden ? '📖 活動規則與領獎說明 ▾' : '📖 活動規則與領獎說明 ▴';
+    });
 
     function updateCountdown() {
       const pill = document.getElementById('countdown-pill');
@@ -836,7 +941,7 @@
       const EXTRA_EMOJIS = ['🍊', '💰', '✨', '🎀', '🪙'];
 
       const spawnPacket = () => {
-        const isEmoji = Math.random() < 0.35; // 35% 機率掉可愛小貼紙
+        const isEmoji = Math.random() < 0.35;
         const el = document.createElement('div');
 
         if (isEmoji) {
@@ -902,10 +1007,26 @@
       }
     }
 
+    // ===== 背景音樂與右上角靜音開關 =====
     let audioCtx = null;
     let masterGain = null;
     let bgmTimer = null;
     let bgmPlaying = false;
+    let isMuted = false;
+
+    const bgmToggleBtn = document.getElementById('bgm-toggle');
+    bgmToggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      isMuted = !isMuted;
+      bgmToggleBtn.textContent = isMuted ? '🔇' : '🔊';
+      if (masterGain && audioCtx) {
+        masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+        masterGain.gain.setValueAtTime(isMuted ? 0 : 0.75, audioCtx.currentTime);
+      }
+      if (!isMuted && !bgmPlaying) {
+        tryStartBgm();
+      }
+    });
 
     const NOTE = {
       C4: 261.63, G4: 392.00, A4: 440.00,
@@ -980,6 +1101,7 @@
     }
 
     function tryStartBgm() {
+      if (isMuted) return;
       try {
         const AudioContext = window.AudioContext || window.webkitAudioContext;
         if (!AudioContext) return;
@@ -991,7 +1113,7 @@
         }
         if (audioCtx.state === 'suspended') {
           audioCtx.resume().then(() => {
-            if (!bgmPlaying && audioCtx.state === 'running') {
+            if (!bgmPlaying && audioCtx.state === 'running' && !isMuted) {
               bgmPlaying = true;
               masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
               masterGain.gain.setValueAtTime(0.05, audioCtx.currentTime);
@@ -1116,6 +1238,12 @@
         error1.classList.remove('hidden');
         return;
       }
+
+      // 記住使用者的名字與蝦皮帳號
+      try {
+        localStorage.setItem(STORAGE_KEY_LINE, lineName);
+        localStorage.setItem(STORAGE_KEY_SHOPEE, shopeeId);
+      } catch (e) {}
 
       error1.classList.add('hidden');
       btnNext.disabled = true;
