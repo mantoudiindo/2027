@@ -24,11 +24,19 @@
         radial-gradient(#f9c2ba 2.2px, transparent 2.2px);
       background-size: 36px 36px;
       background-position: 0 0, 18px 18px;
+      /* 背景波點慢慢漂浮呼吸 */
+      animation: bgFloat 28s linear infinite;
       display: flex;
       justify-content: center;
       align-items: flex-start;
       color: #5a342e;
       overflow-x: hidden;
+    }
+
+    @keyframes bgFloat {
+      0%   { background-position: 0 0, 18px 18px; }
+      50%  { background-position: 36px 36px, 54px 54px; }
+      100% { background-position: 72px 72px, 90px 90px; }
     }
 
     /* ===== 開場動畫 1：可愛大紅包雨 ===== */
@@ -161,7 +169,6 @@
         0 20px 38px rgba(196, 85, 70, 0.16);
     }
 
-    /* 內層可愛虛線縫線框 */
     .container::before {
       content: "";
       position: absolute;
@@ -212,7 +219,7 @@
 
     .header {
       text-align: center;
-      margin-bottom: 22px;
+      margin-bottom: 12px;
       position: relative;
       z-index: 2;
     }
@@ -255,13 +262,28 @@
       font-weight: 900;
     }
 
+    /* ===== 一排可愛蝴蝶結分隔線 ===== */
+    .ribbon-divider {
+      text-align: center;
+      font-size: 0.95rem;
+      letter-spacing: 6px;
+      margin: 6px 0 18px;
+      opacity: 0.9;
+      position: relative;
+      z-index: 2;
+      color: #f0b69d;
+      user-select: none;
+    }
+
     .hidden {
       display: none !important;
     }
 
+    /* ===== 置中且端正的 STEP 標籤 ===== */
     .step-badge {
-      display: inline-block;
-      padding: 7px 18px;
+      display: table;
+      margin: 0 auto 16px;
+      padding: 7px 20px;
       border-radius: 999px;
       background: #ffe6e0;
       border: 2.5px solid #f7b7ad;
@@ -269,9 +291,9 @@
       font-size: 0.95rem;
       font-weight: 900;
       letter-spacing: 0.5px;
-      margin-bottom: 16px;
-      transform: rotate(-1.5deg);
       box-shadow: 0 3px 0 #f5cbc4;
+      position: relative;
+      z-index: 2;
     }
 
     .form-group {
@@ -334,7 +356,6 @@
       z-index: 2;
     }
 
-    /* 按鈕表面斜向閃光條 */
     .btn-primary::after {
       content: "";
       position: absolute;
@@ -392,6 +413,7 @@
       z-index: 2;
     }
 
+    /* ===== 未亮燈字：淡淡的「奶油浮雕印痕」 ===== */
     .char-slot {
       aspect-ratio: 1 / 1;
       border-radius: 24px;
@@ -400,16 +422,20 @@
       align-items: center;
       font-size: 2.08rem;
       font-weight: 900;
-      background: #fcf4e8;
-      color: #d6c1aa;
-      border: 2.5px dashed #e6d1b8;
-      box-shadow: inset 0 -3px 0 #f0e1cd;
+      background: linear-gradient(145deg, #f9efe2 0%, #fff8ef 100%);
+      color: #e3ccb3;
+      text-shadow: 1px 1px 0px #ffffff, -1px -1px 1px rgba(180, 140, 105, 0.16);
+      border: 2px solid #f0e1cf;
+      box-shadow:
+        inset 3px 3px 6px rgba(196, 155, 118, 0.22),
+        inset -3px -3px 6px rgba(255, 255, 255, 0.9);
       transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .char-slot.collected {
       background: linear-gradient(145deg, #ff766b 0%, #cf3b34 100%);
       color: #fff9e6;
+      text-shadow: none;
       border: 3px solid #ffe08c;
       box-shadow:
         0 5px 0 #9e2923,
@@ -426,7 +452,7 @@
       100% { transform: scale(1); }
     }
 
-    /* ===== 可愛紅金進度條 + 會跟著跑的小紅包 🧧 ===== */
+    /* ===== 可愛紅金進度條 + 跟著跑的小紅包 🧧 ===== */
     .progress-bar-box {
       background: #fff9f0;
       border: 2.5px solid #f0dec8;
@@ -546,7 +572,6 @@
       display: block;
     }
 
-    /* 今日抽到的字卡：持續可愛左右晃動 */
     .drawn-char-big {
       display: inline-flex;
       justify-content: center;
@@ -610,9 +635,7 @@
     }
 
     .footer-chat {
-      margin-top: 22px;
-      padding-top: 14px;
-      border-top: 2px dashed #f0dec8;
+      margin-top: 12px;
       text-align: center;
       position: relative;
       z-index: 2;
@@ -631,7 +654,6 @@
 
   <div class="container">
     <div class="washi-tape"></div>
-    <!-- 四個角落可愛漂浮貼紙 -->
     <span class="sticker sticker-tl">🧧</span>
     <span class="sticker sticker-tr">✨</span>
     <span class="sticker sticker-bl">🍊</span>
@@ -646,6 +668,8 @@
       <p>🎀 每日集字 · 集滿 8 字迎好運</p>
     </div>
 
+    <div class="ribbon-divider">🎀 · 🍊 · 🎀 · 🍊 · 🎀</div>
+
     <div id="mobile-only-box" class="mobile-only-box hidden">
       <div class="icon">📱</div>
       <div class="title">本活動僅限手機參加喔！</div>
@@ -658,7 +682,7 @@
     <div id="step-1">
       <span class="step-badge">STEP 1 · 領取集字卡</span>
       <div class="form-group">
-        <label for="lineName">饅頭帶貨</label>
+        <label for="lineName">🐼 饅頭帶貨</label>
         <input type="text" id="lineName" placeholder="請輸入在社群裡的名字" autocomplete="off">
       </div>
       <div class="form-group">
@@ -676,7 +700,6 @@
       </div>
       <div id="char-grid" class="char-grid"></div>
 
-      <!-- 可愛進度條 + 跟著跑的小紅包 🧧 -->
       <div class="progress-bar-box">
         <div class="progress-track-wrap">
           <div id="progress-runner" class="progress-runner">🧧</div>
@@ -691,6 +714,8 @@
       <div id="result-box" class="result-box hidden"></div>
     </div>
 
+    <div class="ribbon-divider" style="margin: 22px 0 6px;">🎀 · 🍊 · 🎀 · 🍊 · 🎀</div>
+
     <div class="footer-chat">
       <a href="https://s.shopee.tw/9V3vj8MLiK" onclick="window.open(this.href, '_blank', 'noopener'); return false;">
         <img src="chat.gif" alt="聊聊好物">
@@ -702,7 +727,6 @@
     const GAS_URL = 'https://script.google.com/macros/s/AKfycbzfcnh5Rvt42Mijp5H7pOD26tYisl9GBkTuRCKtcDZK4t-dckg7BEOyu1UoZxSlXV5tkg/exec';
     const MIN_STAY_MS = 3000;
 
-    // ===== 開場可愛大紅包雨（5 秒）+ 中央 title.gif 完整蓋住表單 =====
     function playOpeningAnimation() {
       const layer = document.getElementById('red-packet-layer');
       const introOverlay = document.getElementById('intro-title-overlay');
@@ -746,7 +770,6 @@
 
     window.addEventListener('DOMContentLoaded', playOpeningAnimation);
 
-    // ===== 抽到「新字」專屬：2.5 秒紅金慶祝彩帶雨 =====
     function playConfettiCelebration() {
       const layer = document.getElementById('confetti-layer');
       if (!layer) return;
@@ -768,7 +791,6 @@
       }
     }
 
-    // ===== 20 秒歡樂過年旋律（無按鈕，手機點任意處立即嘗試播放） =====
     let audioCtx = null;
     let masterGain = null;
     let bgmTimer = null;
@@ -880,7 +902,6 @@
     document.addEventListener('touchend', tryStartBgm, { passive: true });
     document.addEventListener('click', tryStartBgm);
 
-    // ===== 集字主邏輯 =====
     const SLOTS = [
       { char: '2', need: 1 },
       { char: '0', need: 1 },
